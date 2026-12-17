@@ -23,7 +23,7 @@ formats.
   text. Fourth-level headings are bold and fifth-level headings italic,
   both never numbered and on their own line with almost no space before
   the paragraph. Sixth-level headings run into their paragraph as
-  "Heading.---Text" through the new `heading-six.lua` filter. The PDF
+  "Heading---Text" through the new `heading-six.lua` filter. The PDF
   previously had no fifth-level format, so documents using one failed to
   compile.
 * PDF line spacing falls from 1.2 to 1.1, and HTML body text sets at a

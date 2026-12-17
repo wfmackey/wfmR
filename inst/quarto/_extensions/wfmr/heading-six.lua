@@ -1,5 +1,5 @@
 -- Sixth-level headings run into the paragraph that follows them, set as
--- "_Heading_.---Paragraph text", in every output format. The heading's
+-- "_Heading_---Paragraph text", in every output format. The heading's
 -- identifier stays on the italic text so links to it still work.
 local function lead(header)
   return pandoc.Span(
@@ -16,12 +16,12 @@ function Blocks(blocks)
     local nxt = blocks[i + 1]
     if block.t == "Header" and block.level == 6 then
       if nxt and (nxt.t == "Para" or nxt.t == "Plain") then
-        local inlines = pandoc.List({ lead(block), pandoc.Str(".—") })
+        local inlines = pandoc.List({ lead(block), pandoc.Str("—") })
         inlines:extend(nxt.content)
         out:insert(pandoc.Para(inlines))
         i = i + 2
       else
-        out:insert(pandoc.Para({ lead(block), pandoc.Str(".") }))
+        out:insert(pandoc.Para({ lead(block) }))
         i = i + 1
       end
     else
